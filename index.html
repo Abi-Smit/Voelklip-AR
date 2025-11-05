@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Voelklip AR experience</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+
+
+  <body>
+
+   <button class="button" id="exitButton">Exit Experience</button>
+
+    <!-- this is the start of the A-frame scene -->
+    <a-scene>
+
+      <!-- this is for the camera -->
+      <a-entity camera position="1 3 3" look-controls>
+
+        <!-- this is for the cursor -->
+        <a-cursor raycaster="objects: .clickable" cursor="rayOrigin: mouse"></a-cursor>
+
+      </a-entity>
+
+      
+
+      <!-- this is for the 3D mailbox from Blender -->
+      <a-entity id="mailbox" class="clickable"
+        gltf-model="url(assets/mailbox.glb)" 
+        position="0 -2.7 -2" 
+        scale="4 4 4"
+        rotation="0 -70 0">
+      </a-entity>
+
+      <!-- this is for the envelope -->
+      <a-entity id="envelope"
+        gltf-model="url(assets/envelope.glb)"
+        position="0.6 1.7 1.8"  
+        scale="0.3 0.3 0.3"
+        rotation="0 110 0"
+        visible="false">
+      </a-entity>
+
+      <!-- this is for the letter design -->
+      <a-image id="letter"
+        src="assets/blankletter.jpg"      
+        position="0 1.7 2.3"         
+        scale="0.5 0.7 0.5"
+        visible="false">
+      </a-image>
+
+
+      <!-- this is for the send button -->
+      <a-plane id="closeBtn" 
+      position="0.5 1.4 2.2"
+      width="0.3"
+      height="0.1"
+      color="#2AFF75"
+      text="value: Send; align: center; color: white; width: 3; "
+      class="clickable"
+      visible="false">
+      </a-plane>
+
+
+      <!-- this is for the bird -->
+      <a-entity id="bird"
+        gltf-model="url(assets/robin__bird.glb)"
+        position="0.6 2.7 -0.7"        
+        scale="4 4 4"
+        rotation="0 -70 0"
+        animation-mixer="clip: *; loop: repeat"
+        visible="false">
+      </a-entity>
+
+
+
+      
+    </a-scene>
+
+
+    <script src="functions.js"></script>
+  </body>
+</html>
+
